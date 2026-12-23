@@ -9,7 +9,7 @@ import notFound from "../middlewares/notFound.js";
 import errorHandler from "../middlewares/errorHandler.js";
 
 import userRoutes from "../modules/users/user.routes.js";
-
+import courseRoutes from "../modules/courses/course.routes.js";
 const app = express();
 
 app.use(helmet());
@@ -37,6 +37,7 @@ app.use("/api", limiter);
 
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/courses", courseRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
